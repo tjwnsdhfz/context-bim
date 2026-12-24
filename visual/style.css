@@ -6,6 +6,7 @@
   color:var(--ink); background:var(--paper); word-break:keep-all; overflow-wrap:anywhere;
   font-variant-numeric:tabular-nums;
 }
+body { margin:0 }
 main { margin:auto; width:min(1440px,94%); padding:16px 0 52px }
 header,.result,figcaption,.legend,h3,nav { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
 header { border-bottom:1px solid var(--ink); padding-bottom:10px; font-size:14px }
@@ -57,7 +58,7 @@ aside { grid-area:panel; min-width:0; padding-top:36px }
 #tabs { grid-template-columns:repeat(6,minmax(0,1fr)) }
 #tabs button { padding:5px 0; background:var(--pale); font-size:15px; line-height:1.35; border-color:transparent }
 #tabs button span { display:block; font-size:12px; font-weight:500 }
-#tabs button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--blue); border-color:var(--blue) }
+#tabs button[aria-pressed=true] { color:var(--tone); box-shadow:inset 0 0 0 2px var(--blue); border-color:var(--blue) }
 #tabs button:hover { border-color:currentColor }
 .muted { margin-top:12px }
 .detail,footer { margin-top:32px; border-top:1px solid var(--ink); padding-top:20px }
