@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; font-src 'self' file:">
+  <title>창 후보 11개 검토 | 한국과학기술회관 2관 · Context-BIM</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../hall.js"></script>
+  <script defer src="logic.js"></script>
+  <script defer src="view.js"></script>
+<link rel="stylesheet" href="pretendard.css">
+</head>
+<body>
+<main>
+  <header>
+    <p><b>Context-BIM</b>　 한국과학기술회관 2관</p>
+    <button id="reset" type="button">↺ 초기화</button>
+  </header>
+  <h1>창 후보 11개 중 어디까지 모델에 옮길까요?</h1>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <div><strong id="total"></strong><span id="ids"></span></div>
+    <div>입면 대비 채택 면적 <strong id="area"></strong><span id="mode"></span></div>
+  </div>
+  <noscript>후보를 비교하려면 자바스크립트를 켜세요.</noscript>
+  <section class="desk" aria-label="입면 검토">
+    <div class="pair">
+      <figure>
+        <figcaption><b>검토 전</b> AI 후보 11개</figcaption>
+        <div class="drawing">
+          <img src="../facade.svg" width="1206" height="1280" alt="한국과학기술회관 2관의 입면 도해">
+          <svg id="before" viewBox="0 0 1206 1280" role="img" aria-label="모든 탐지 후보"></svg>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><b>검토 후</b> <span id="afterTitle"></span></figcaption>
+        <div class="drawing">
+          <img src="../facade.svg" width="1206" height="1280" alt="검토 상태별로 표시한 같은 입면">
+          <svg id="after" viewBox="0 0 1206 1280" role="img" aria-label="후보별 검토 결과"></svg>
+        </div>
+      </figure>
+    </div>
+    <div class="legend" id="counts" aria-live="polite"></div>
+    <aside>
+      <div id="explanation" aria-live="polite">
+        <h2 id="record"></h2>
+        <p id="reason"></p>
+        <p id="overlap"></p>
+      </div>
+      <div class="choice">
+        <h3 id="decision"></h3>
+        <div class="actions" role="group" aria-labelledby="decision">
+          <button data-state="approved">채택</button>
+          <button data-state="unknown">보류</button>
+          <button data-state="excluded">제외</button>
+        </div>
+      </div>
+      <h3>후보 선택 <small>← → 이동</small></h3>
+      <div id="tabs" role="group" aria-label="후보 번호와 현재 상태"></div>
+      <p class="muted">보류는 원본의 ‘미확인’입니다. 채택한 범위만 모델에 넘기는 것으로 계산합니다.</p>
+    </aside>
+    <svg id="leader" aria-hidden="true"></svg>
+  </section>
+
+  <section class="detail" aria-labelledby="trace">
+    <h2 id="trace"></h2>
+    <p id="size"></p>
+    <div class="pair">
+      <figure>
+        <figcaption>투시 도해 <span>원래 시점</span></figcaption>
+        <div class="drawing">
+          <img src="../perspective.svg" width="1280" height="720" alt="건물을 올려다본 구도로 재구성한 투시도">
+          <svg viewBox="0 0 1280 720" id="source" role="img"></svg>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>모델 투영 <span>예상 위치</span></figcaption>
+        <svg id="model" viewBox="325 123 1500 844" role="img"></svg>
+      </figure>
+    </div>
+    <p>파란 선은 선택한 후보, 녹색 면은 현재 채택 범위입니다. 모델 투영도는 기록된 좌표를 겹쳐 그린 것으로 실제 모델을 편집하지 않습니다.</p>
+    <details>
+      <summary>발표용 원문과 계산 근거</summary>
+      <p id="original"></p>
+      <p id="calc"></p>
+      <p>각 사각형의 좌우 끝을 따라 입면을 세로로 나누고, 구간마다 겹치는 높이를 한 번만 셉니다. 폭과 높이는 각각 이미지 가로와 세로에 대한 비율이며 실측 길이를 뜻하지 않습니다.</p>
+    </details>
+  </section>
+
+  <section class="detail">
+    <h2>004번 한 곳만 바꾼 모델 전후 비교</h2>
+    <p>발표 당시의 고정 이미지입니다. 005·006번은 두 장면 모두에 반영돼 있습니다. 위에서 판단을 바꿔도 이 두 그림은 그대로입니다.</p>
+    <div class="pair">
+      <figure>
+        <figcaption>004 반영 전</figcaption>
+        <div class="drawing">
+          <img src="../model-before.png" width="1920" height="1080" alt="004번 유리면 반영 전 모델">
+          <svg id="modelBefore" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>004 반영 후</figcaption>
+        <div class="drawing">
+          <img src="../model.png" width="1920" height="1080" alt="004번 유리면 반영 후 모델">
+          <svg id="modelAfter" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <footer>
+    <h2>자료와 한계</h2>
+    <p>4인 팀의 Context-BIM 작업 중 유리면 검토 흐름을 다룹니다. 2026년 6월 카카오 로드뷰에서 Grounding DINO Tiny가 찾은 후보를 Codex가 사진과 대조한 발표용 시연 기록입니다. 현장 실측과 정답 일치율은 제공하지 않습니다.</p>
+    <p>입면·투시 도해는 재구성한 그림입니다. 패널 무늬와 반사는 설명용이며 모델은 유리가 같은 평면에 있다고 가정했습니다. 변경한 판단은 새로고침하면 사라집니다.</p>
+    <nav><a href="../SOURCE.md">출처 기록</a><a href="../hall.js">후보 좌표와 근거</a><a href="../index.html">기존 검토 화면</a></nav>
+  </footer>
+</main>
+</body>
+</html>
